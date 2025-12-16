@@ -38,8 +38,7 @@
     bestOf: /** @type {HTMLSelectElement} */ ($('bestOf')),
     startingServer: /** @type {HTMLSelectElement} */ ($('startingServer')),
     serveEvery: /** @type {HTMLSelectElement} */ ($('serveEvery')),
-    autoSwap: /** @type {HTMLSelectElement} */ ($('autoSwap')),
-    btnFullscreen: $('btnFullscreen')
+    autoSwap: /** @type {HTMLSelectElement} */ ($('autoSwap'))
   };
 
   const defaultState = () => ({
@@ -317,19 +316,6 @@
     els.overlay.setAttribute('aria-hidden', open ? 'false' : 'true');
   }
 
-  async function requestFullscreen() {
-    const el = document.documentElement;
-    try {
-      if (document.fullscreenElement) {
-        await document.exitFullscreen();
-      } else if (el.requestFullscreen) {
-        await el.requestFullscreen();
-      }
-    } catch {
-      // ignore (often blocked without user gesture)
-    }
-  }
-
   function bind() {
     els.btnPlusA.addEventListener('click', () => {
       const side = state.swapped ? 'B' : 'A';
@@ -374,7 +360,7 @@
     const settingsInputs = [els.targetPoints, els.winBy, els.bestOf, els.startingServer, els.serveEvery, els.autoSwap];
     settingsInputs.forEach((el) => el.addEventListener('change', updateSettingsFromUI));
 
-    els.btnFullscreen.addEventListener('click', requestFullscreen);
+    // Fullscreen removed
 
     // Names editing: store against actual side, regardless of swap
     els.nameA.addEventListener('change', () => {
