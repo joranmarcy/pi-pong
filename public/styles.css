@@ -241,7 +241,7 @@ body{
   border-radius: 14px;
   border: 1px solid rgba(255,255,255,.12);
   background: rgba(0,0,0,.22);
-  color: var(--text);
+  color: var (--text);
   font-size: 18px;
   font-weight: 800;
   padding: 0 10px;
@@ -251,6 +251,11 @@ body{
 .help{ color: rgba(234,240,255,.85); font-size: 13px; line-height: 1.2; }
 
 .hidden{ display:none !important; }
+
+/* Ensure text inputs can receive normal touch/pointer behavior (needed for some on-screen keyboards) */
+input, textarea, [contenteditable="true"]{
+  touch-action: auto;
+}
 
 @media (max-width: 820px){
   :root{ --score: 112px; }

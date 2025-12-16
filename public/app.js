@@ -379,7 +379,8 @@
     });
 
     // Prevent double-tap zoom, etc.
-    document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
+    // NOTE: Avoid globally preventing dblclick as it can interfere with focus/OSK on some devices.
+    // document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
   }
 
   // init
