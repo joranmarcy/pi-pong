@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Pi Pong</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="Ping pong scorekeeper">
+      <header class="topbar">
+        <h1 class="title">Pi Pong</h1>
+        <div class="meta">
+          <div class="pill" id="modePill" title="Game settings">First to <span id="targetPoints">11</span>, win by 2</div>
+          <button class="btn btn-ghost" id="fullscreenBtn" type="button">Full screen</button>
+        </div>
+      </header>
+
+      <section class="board" aria-label="Scoreboard">
+        <div class="player" id="p1">
+          <div class="playerHeader">
+            <button class="name" id="p1Name" type="button" aria-label="Edit player 1 name">Player 1</button>
+            <div class="server" id="p1Server" aria-label="Player 1 is serving" hidden> SERVE </div>
+          </div>
+          <div class="score" id="p1Score" aria-label="Player 1 score">0</div>
+          <div class="controls">
+            <button class="btn btn-primary" id="p1Plus" type="button">+1</button>
+            <button class="btn" id="p1Minus" type="button">-1</button>
+          </div>
+        </div>
+
+        <div class="center">
+          <div class="vs">VS</div>
+          <div class="centerControls">
+            <button class="btn" id="toggleServer" type="button">Toggle server</button>
+            <button class="btn" id="swapSides" type="button">Swap sides</button>
+            <button class="btn btn-danger" id="reset" type="button">Reset</button>
+          </div>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="player" id="p2">
+          <div class="playerHeader">
+            <button class="name" id="p2Name" type="button" aria-label="Edit player 2 name">Player 2</button>
+            <div class="server" id="p2Server" aria-label="Player 2 is serving" hidden> SERVE </div>
+          </div>
+          <div class="score" id="p2Score" aria-label="Player 2 score">0</div>
+          <div class="controls">
+            <button class="btn btn-primary" id="p2Plus" type="button">+1</button>
+            <button class="btn" id="p2Minus" type="button">-1</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <button class="btn btn-ghost" id="settingsBtn" type="button">Settings</button>
+        <div class="hint">Tip: tap player name to rename.</div>
+      </footer>
+
+      <dialog class="dialog" id="settingsDialog">
+        <form method="dialog" class="dialogInner">
+          <h2>Settings</h2>
+
+          <label class="field">
+            <span>Points to win</span>
+            <input id="pointsToWin" type="number" min="1" step="1" value="11" />
+          </label>
+
+          <label class="field">
+            <span>Win by 2</span>
+            <input id="winByTwo" type="checkbox" checked />
+          </label>
+
+          <label class="field">
+            <span>Auto server (every 2 points, then every 1 at deuce)</span>
+            <input id="autoServer" type="checkbox" checked />
+          </label>
+
+          <menu class="dialogActions">
+            <button class="btn" value="cancel">Cancel</button>
+            <button class="btn btn-primary" id="saveSettings" value="default">Save</button>
+          </menu>
+        </form>
+      </dialog>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
