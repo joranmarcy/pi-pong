@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1220" />
+    <title>pi-pong</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app" aria-label="Ping pong scorekeeper">
+      <header class="topbar">
+        <div class="brand">
+          <div class="title">pi-pong</div>
+          <div class="subtitle" id="ruleHint">11 pts · win by 2 · serve: every 2</div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn" id="btnUndo" type="button">Undo</button>
+          <button class="btn" id="btnRedo" type="button">Redo</button>
+          <button class="btn" id="btnSettings" type="button">Settings</button>
+        </div>
+      </header>
+
+      <main class="main" role="main">
+        <section class="side side-left" aria-label="Player A">
+          <div class="name-row">
+            <input id="nameA" class="name" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="18" />
+            <div class="serve-indicator" id="serveA" aria-label="Serving indicator">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="serve-text">SERVE</span>
+            </div>
+          </div>
+
+          <button id="btnPlusA" class="score-btn score-plus" type="button" aria-label="Add point to A">
+            <div class="score" id="scoreA">0</div>
+            <div class="hint">Tap to add point</div>
+          </button>
+
+          <div class="minor-actions">
+            <button id="btnMinusA" class="btn danger" type="button" aria-label="Remove point from A">-1</button>
+            <button id="btnSwapSides" class="btn" type="button">Swap sides</button>
+          </div>
+        </section>
+
+        <section class="center" aria-label="Match">
+          <div class="game-row">
+            <div class="label">Games</div>
+            <div class="games">
+              <div class="game-pill"><span id="gamesA">0</span></div>
+              <div class="game-pill"><span id="gamesB">0</span></div>
+            </div>
+          </div>
+
+          <div class="status" id="status">Ready</div>
+
+          <div class="big-actions">
+            <button id="btnNewGame" class="btn primary" type="button">New game</button>
+            <button id="btnResetMatch" class="btn danger" type="button">Reset match</button>
+          </div>
+
+          <div class="tiny">
+            Tip: tap a score to add a point. Service switches automatically.
+          </div>
+        </section>
+
+        <section class="side side-right" aria-label="Player B">
+          <div class="name-row">
+            <input id="nameB" class="name" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="18" />
+            <div class="serve-indicator" id="serveB" aria-label="Serving indicator">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="serve-text">SERVE</span>
+            </div>
+          </div>
+
+          <button id="btnPlusB" class="score-btn score-plus" type="button" aria-label="Add point to B">
+            <div class="score" id="scoreB">0</div>
+            <div class="hint">Tap to add point</div>
+          </button>
+
+          <div class="minor-actions">
+            <button id="btnMinusB" class="btn danger" type="button" aria-label="Remove point from B">-1</button>
+            <button id="btnToggleServer" class="btn" type="button">Toggle server</button>
+          </div>
+        </section>
+      </main>
+
+      <div class="overlay hidden" id="overlay" aria-hidden="true"></div>
+
+      <aside class="sheet hidden" id="settingsSheet" role="dialog" aria-modal="true" aria-label="Settings">
+        <div class="sheet-header">
+          <div class="sheet-title">Settings</div>
+          <button class="btn" id="btnCloseSettings" type="button">Close</button>
+        </div>
+
+        <div class="sheet-body">
+          <div class="field">
+            <label for="targetPoints">Game to</label>
+            <select id="targetPoints">
+              <option value="11">11</option>
+              <option value="21">21</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="winBy">Win by</label>
+            <select id="winBy">
+              <option value="2">2</option>
+              <option value="1">1</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bestOf">Match format</label>
+            <select id="bestOf">
+              <option value="1">Single game</option>
+              <option value="3">Best of 3</option>
+              <option value="5">Best of 5</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="startingServer">Starting server (next game)</label>
+            <select id="startingServer">
+              <option value="A">A</option>
+              <option value="B">B</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="serveEvery">Serve switches every</label>
+            <select id="serveEvery">
+              <option value="2">2 points</option>
+              <option value="5">5 points</option>
+            </select>
+            <div class="help">At deuce (target-1 to target-1), serve switches every 1 point.</div>
+          </div>
+
+          <div class="field">
+            <label for="autoSwap">Auto swap sides each game</label>
+            <select id="autoSwap">
+              <option value="on">On</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <button id="btnFullscreen" class="btn primary" type="button">Fullscreen</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "pi-pong",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Touch-friendly ping pong scorekeeper for Raspberry Pi touchscreen (800x480).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
